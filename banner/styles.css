@@ -1,0 +1,482 @@
+/* ============================================================
+   STELLARIA™ — 300×600 HTML5 banner · Deep Space Pharma
+   Tokens per assets/tokens.css (STL-PI-2095-03) · BEM naming
+   ============================================================ */
+
+:root {
+  --ds-obsidian-darkest: #05070c;
+  --ds-obsidian-dark: #0b1426;
+  --ds-obsidian-raised: #152341;
+  --ds-obsidian-hairline: #233359;
+  --ds-ice-bright: #f5f7fb;
+  --ds-ice-body: #eaeff8;
+  --ds-ice-secondary: #d6dceb;
+  --ds-ice-meta: #98a3ba;
+  --ds-plasma-accent: #6fe4f3;
+  --ds-plasma-light: #b5f1f8;
+  --ds-signal-warn: #ffc75a;
+  --ds-font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Courier New", monospace;
+  /* single decelerating curve, reused everywhere */
+  --ds-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  background: var(--ds-obsidian-darkest);
+}
+
+/* ============================================================
+   BLOCK: banner
+   ============================================================ */
+.banner {
+  position: relative;
+  display: block;
+  width: 300px;
+  height: 600px;
+  overflow: hidden;
+  background: var(--ds-obsidian-darkest);
+  border: 1px solid var(--ds-obsidian-hairline);
+  color: var(--ds-ice-body);
+  font-family: var(--ds-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- banner__link — full-stage exit link ---------- */
+.banner__link {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 300px;
+  z-index: 10;
+  cursor: pointer;
+}
+
+/* ---------- banner__stage — animated region (top 300×300) ---------- */
+.banner__stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 300px;
+  overflow: hidden;
+}
+
+.banner__stage--starfield {
+  background-color: var(--ds-obsidian-darkest);
+  background-image:
+    radial-gradient(0.8px 0.8px at 6% 12%, rgba(234, 239, 248, 0.9) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 14% 47%, rgba(234, 239, 248, 0.75) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 22% 78%, rgba(234, 239, 248, 0.8) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 31% 23%, rgba(234, 239, 248, 0.65) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 38% 62%, rgba(234, 239, 248, 0.85) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 47% 9%, rgba(234, 239, 248, 0.7) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 54% 41%, rgba(234, 239, 248, 0.9) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 63% 71%, rgba(234, 239, 248, 0.75) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 71% 18%, rgba(234, 239, 248, 0.8) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 79% 53%, rgba(234, 239, 248, 0.7) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 87% 84%, rgba(234, 239, 248, 0.85) 50%, transparent 51%),
+    radial-gradient(0.8px 0.8px at 94% 31%, rgba(234, 239, 248, 0.65) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 11% 33%, rgba(234, 239, 248, 0.35) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 26% 55%, rgba(234, 239, 248, 0.3) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 43% 88%, rgba(234, 239, 248, 0.4) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 57% 17%, rgba(234, 239, 248, 0.25) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 68% 44%, rgba(234, 239, 248, 0.35) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 81% 27%, rgba(234, 239, 248, 0.3) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 91% 61%, rgba(234, 239, 248, 0.4) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 4% 69%, rgba(234, 239, 248, 0.25) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 19% 8%, rgba(234, 239, 248, 0.35) 50%, transparent 51%),
+    radial-gradient(0.6px 0.6px at 36% 39%, rgba(234, 239, 248, 0.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 49% 72%, rgba(181, 241, 248, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 73% 8%, rgba(187, 161, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 16% 91%, rgba(181, 241, 248, 0.4) 50%, transparent 51%);
+}
+
+/* ---------- banner__header — persistent chrome ---------- */
+.banner__header {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+.banner__logo {
+  display: block;
+}
+.banner__badge {
+  font-family: var(--ds-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ds-ice-secondary);
+  border: 1px solid var(--ds-obsidian-hairline);
+  padding: 2px 6px;
+}
+.banner__product-label {
+  position: absolute;
+  left: 16px;
+  top: 54px;
+  font-family: var(--ds-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ds-plasma-accent);
+  z-index: 3;
+}
+
+/* ---------- banner__frame ---------- */
+.banner__frame {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  z-index: 4;
+}
+
+/* Frame · Statement */
+.banner__frame--statement {
+  transform: translateY(0);
+  transition: transform 700ms var(--ds-ease);
+}
+.banner__frame--statement.is-left {
+  transform: translateY(-300px);
+}
+.banner__headline--statement {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 78px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  color: var(--ds-ice-bright);
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 600ms var(--ds-ease), transform 600ms var(--ds-ease);
+}
+.banner__frame--statement.is-entered .banner__headline--statement {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Frame · Benefit (slot-machine vertical swap in) */
+.banner__frame--benefit {
+  transform: translateY(300px);
+  transition: transform 700ms var(--ds-ease), opacity 500ms var(--ds-ease);
+}
+.banner__frame--benefit.is-entered {
+  transform: translateY(0);
+}
+.banner__frame--benefit.is-left {
+  opacity: 0;
+}
+.banner__headline--benefit {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 82px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--ds-ice-bright);
+  text-wrap: balance;
+}
+.banner__subheadline--benefit {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 54px;
+  font-size: 10.5px;
+  color: var(--ds-ice-secondary);
+  line-height: 1.4;
+}
+
+/* Frame · Claim (crossfade in) */
+.banner__frame--claim {
+  opacity: 0;
+  transition: opacity 600ms var(--ds-ease);
+}
+.banner__frame--claim.is-entered {
+  opacity: 1;
+}
+.banner__stat {
+  position: absolute;
+  left: 16px;
+  top: 84px;
+}
+.banner__stat-number {
+  font-weight: 800;
+  font-size: 60px;
+  color: var(--ds-plasma-accent);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+.banner__stat-label {
+  font-family: var(--ds-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ds-ice-secondary);
+  margin-top: 6px;
+}
+.banner__claim-copy {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 196px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 600ms var(--ds-ease), transform 600ms var(--ds-ease);
+}
+.banner__frame--claim.is-detailed .banner__claim-copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+.banner__headline--claim {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ds-ice-bright);
+  text-wrap: balance;
+}
+.banner__subheadline--claim {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--ds-ice-secondary);
+  line-height: 1.4;
+}
+
+/* ---------- banner__capsule — shared product layer ----------
+   Benefit pose: centered, 140px wide, top 158.
+   Claim pose: 120px wide, right -14, top 92 (translate + scale). */
+.banner__capsule {
+  position: absolute;
+  left: 50%;
+  top: 158px;
+  width: 140px;
+  height: auto;
+  margin-left: -70px;
+  z-index: 2;
+  filter: drop-shadow(0 18px 40px rgba(111, 228, 243, 0.18))
+    drop-shadow(0 2px 10px rgba(0, 0, 0, 0.4));
+  opacity: 0;
+  transform: scale(0.92);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: opacity 600ms var(--ds-ease), transform 800ms var(--ds-ease);
+  pointer-events: none;
+}
+.banner__capsule.is-entered {
+  opacity: 1;
+  transform: scale(1);
+}
+.banner__capsule.is-docked {
+  opacity: 1;
+  transform: translate(104px, -73px) scale(0.857);
+}
+
+/* ---------- banner__cta — persistent CTA ---------- */
+.banner__cta {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  background: var(--ds-plasma-accent);
+  color: var(--ds-obsidian-darkest);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  z-index: 11;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 450ms var(--ds-ease), transform 450ms var(--ds-ease),
+    background 180ms var(--ds-ease);
+}
+.banner__cta.is-entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+.banner__link:hover ~ .banner__stage .banner__cta.is-entered,
+.banner__cta.is-entered:hover {
+  background: var(--ds-plasma-light);
+}
+
+/* ============================================================
+   BLOCK: isi — fixed Important Safety Information (bottom 300×300)
+   ============================================================ */
+.isi {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 300px;
+  height: 300px;
+  background: var(--ds-obsidian-dark);
+  border-top: 1px solid var(--ds-plasma-accent);
+  display: flex;
+  flex-direction: column;
+  cursor: auto;
+}
+.isi__header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ds-obsidian-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+}
+.isi__title {
+  font-family: var(--ds-font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ds-plasma-accent);
+}
+.isi__scroll-hint {
+  display: inline-block;
+  font-family: var(--ds-font-mono);
+  font-size: 8px;
+  color: var(--ds-ice-meta);
+  letter-spacing: 0.12em;
+  transition: opacity 320ms var(--ds-ease), visibility 0s linear 320ms;
+  animation: isi-hint-pulse 2200ms var(--ds-ease) infinite;
+}
+.isi__scroll-hint.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+}
+@keyframes isi-hint-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translateY(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isi__scroll-hint {
+    animation: none;
+  }
+}
+
+.isi__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 14px 10px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-plasma-accent) rgba(234, 239, 248, 0.08);
+  -webkit-overflow-scrolling: touch;
+}
+.isi__body::-webkit-scrollbar {
+  width: 4px;
+}
+.isi__body::-webkit-scrollbar-track {
+  background: rgba(234, 239, 248, 0.08);
+}
+.isi__body::-webkit-scrollbar-thumb {
+  background: var(--ds-plasma-accent);
+}
+.isi__body:focus-visible {
+  outline: 1px solid var(--ds-plasma-accent);
+  outline-offset: -1px;
+}
+
+.isi__warning-title {
+  font-family: var(--ds-font-mono);
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-signal-warn);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.isi__warning-title::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--ds-signal-warn);
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+}
+.isi__warning-text {
+  font-size: 10px;
+  color: var(--ds-ice-body);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.isi__heading {
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--ds-ice-bright);
+  margin-bottom: 4px;
+}
+.isi__text {
+  font-size: 10px;
+  color: var(--ds-ice-secondary);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.isi__text--link {
+  color: var(--ds-plasma-accent);
+  margin-bottom: 0;
+}
+.isi__link {
+  color: var(--ds-plasma-accent);
+  text-decoration: underline;
+}
+.isi__link:hover {
+  color: var(--ds-plasma-light);
+}
+
+.isi__footer {
+  padding: 6px 14px;
+  border-top: 1px solid var(--ds-obsidian-hairline);
+  font-family: var(--ds-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-ice-meta);
+  display: flex;
+  justify-content: space-between;
+  flex: 0 0 auto;
+}
+
+/* ---------- Reduced motion: static end frame ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .banner__frame,
+  .banner__capsule,
+  .banner__cta,
+  .banner__headline--statement,
+  .banner__claim-copy {
+    transition: none !important;
+  }
+}

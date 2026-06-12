@@ -1,0 +1,11 @@
+{
+  "name": "stellaria-deliverables",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stellaria™ — 300×600 HTML5 banner + 600px HCP email",
+  "type": "module",
+  "scripts": {
+    "build": "node banner/build.mjs",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+  }
+}

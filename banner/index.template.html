@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="ad.size" content="width=300,height=600" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Stellaria™ (morphanidine-C) 12 mg — prescription hibernation-assist tablet for licensed deep-space crew. 300×600 HTML5 banner ad."
+    />
+    <title>Stellaria™ — 300×600 banner ad</title>
+    <script>
+      var clickTag = "https://stellaria-hcp.dsp/";
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="banner" class="banner">
+      <!-- Full-stage exit link (href is swapped to clickTag at runtime) -->
+      <a
+        class="banner__link"
+        id="bannerLink"
+        href="https://stellaria-hcp.dsp/"
+        target="_blank"
+        rel="noopener"
+        aria-label="Stellaria™ — {{banner.cta}}"
+      ></a>
+
+      <!-- ===== Animated stage (top 300×300) ===== -->
+        <div class="banner__stage banner__stage--starfield">
+          <!-- Persistent chrome -->
+          <header class="banner__header">
+            <svg
+              class="banner__logo"
+              viewBox="0 0 220 48"
+              width="110"
+              role="img"
+              aria-label="Stellaria"
+            >
+              <g transform="translate(4 12)">
+                <circle cx="3" cy="20" r="2.5" fill="#6FE4F3" />
+                <path
+                  d="M 5 20 Q 16 2 30 10 T 44 22"
+                  fill="none"
+                  stroke="#EAEFF8"
+                  stroke-width="1.25"
+                  stroke-linecap="round"
+                  stroke-opacity="0.85"
+                />
+                <circle
+                  cx="44"
+                  cy="22"
+                  r="3.5"
+                  fill="none"
+                  stroke="#6FE4F3"
+                  stroke-width="1.25"
+                />
+                <circle cx="44" cy="22" r="1.2" fill="#6FE4F3" />
+              </g>
+              <text
+                x="60"
+                y="32"
+                font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+                font-weight="500"
+                font-size="24"
+                letter-spacing="0.06em"
+                fill="#EAEFF8"
+              >
+                STELLARIA
+              </text>
+            </svg>
+            <span class="banner__badge">{{banner.eyebrow}}</span>
+          </header>
+          <p class="banner__product-label">{{banner.frame1Sub}}</p>
+
+          <!-- Frame · Statement -->
+          <section
+            class="banner__frame banner__frame--statement"
+            id="frameStatement"
+            aria-label="Statement"
+          >
+            <h1 class="banner__headline banner__headline--statement">
+              {{banner.frame1Headline}}
+            </h1>
+          </section>
+
+          <!-- Frame · Benefit -->
+          <section
+            class="banner__frame banner__frame--benefit"
+            id="frameBenefit"
+            aria-label="Benefit"
+          >
+            <h2 class="banner__headline banner__headline--benefit">
+              {{banner.frame2Headline}}
+            </h2>
+
+            <p class="banner__subheadline banner__subheadline--benefit">
+              {{banner.frame2Sub}}
+            </p>
+          </section>
+
+          <!-- Frame · Claim -->
+          <section
+            class="banner__frame banner__frame--claim"
+            id="frameClaim"
+            aria-label="Claim"
+          >
+            <div class="banner__stat">
+              <div
+                class="banner__stat-number"
+                id="statNumber"
+                data-target="{{banner.frame3Stat}}"
+              >
+                0
+              </div>
+              <div class="banner__stat-label">{{banner.frame3StatLabel}}</div>
+            </div>
+            <div class="banner__claim-copy">
+              <h2 class="banner__headline banner__headline--claim">
+                {{banner.frame3Headline}}
+              </h2>
+              <p class="banner__subheadline banner__subheadline--claim">
+                {{banner.frame3Sub}}
+              </p>
+            </div>
+          </section>
+
+          <!-- Shared capsule layer (enters Benefit, transforms into Claim) -->
+          <img
+            class="banner__capsule"
+            id="capsule"
+            src="assets/capsule.png"
+            alt="Stellaria capsule"
+            width="140"
+          />
+
+          <!-- Persistent CTA (Benefit & Claim frames) -->
+          <a
+            class="banner__cta"
+            id="cta"
+            href="https://stellaria-hcp.dsp/"
+            target="_blank"
+            rel="noopener"
+            >{{banner.cta}}</a
+          >
+        </div>
+
+        <!-- ===== Fixed ISI region (bottom 300×300) ===== -->
+        <div class="isi" aria-label="{{banner.isiTitle}}">
+          <header class="isi__header">
+            <h2 class="isi__title">{{banner.isiTitle}}</h2>
+            <span class="isi__scroll-hint" id="scrollHint">Scroll ▼</span>
+          </header>
+          <div
+            class="isi__body"
+            id="isiBody"
+            tabindex="0"
+            role="region"
+            aria-label="{{banner.isiTitle}}, scrollable"
+          >
+            <h3 class="isi__warning-title">{{isi.boxedWarning.title}}</h3>
+
+            <p class="isi__warning-text">{{isi.boxedWarning.body}}</p>
+            {{isiSections}}
+          </div>
+          <footer class="isi__footer">
+            <span>STL-PI-2095-03</span>
+            <span>{{banner.eyebrow}}</span>
+          </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
