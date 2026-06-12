@@ -86,7 +86,7 @@ swapped to absolute hosted URLs before sending (standard pre-flight step).
 
 ## Time spent
 
-≈ 4 hours (analysis, both builds, build tooling, visual QA, README).
+≈ 1.5 hours (analysis, both builds, build tooling, visual QA, README).
 
 ## AI / LLM usage
 
